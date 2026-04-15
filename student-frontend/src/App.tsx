@@ -1,85 +1,46 @@
 import { useState } from 'react'
 import Navbar from './components/Navbar'
-import StudentForm from './components/StudentForm'
-import StudentList from './components/StudentList'
+import Sidebar from './components/Sidebar'
 import Dashboard from './pages/Dashboard'
-import { Student } from './types/student'
+import StudentsPage from './pages/StudentsPage'
+import CoursesPage from './pages/CoursesPage'
+import FeesPage from './pages/FeesPage'
+import EnrollmentsPage from './pages/EnrollmentsPage'
 import './index.css'
 
-function App() {
-  const [editingStudent, setEditingStudent] = useState<Student | null>(null)
-  const [showForm, setShowForm] = useState(false)
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'list'>('dashboard')
 
-  const handleEdit = (student: Student) => {
-    setEditingStudent(student)
-    setShowForm(true)
-    setActiveTab('list')
-  }
+const App = () => {
+  const [activePage, setActivePage] = useState('dashboard')
 
-  const handleCancelEdit = () => {
-    setEditingStudent(null)
-    setShowForm(false)
+  const renderPage = () => {
+    switch (activePage) {
+      case 'dashboard':
+        return <Dashboard />
+      case 'students':
+        return <StudentsPage />
+      case 'courses':
+        return <CoursesPage />
+      case 'fees':
+        return <FeesPage />
+      case 'enrollments':
+        return <EnrollmentsPage />
+      default:
+        return <Dashboard />
+    }
   }
 
   return (
-    <div className="container">
-      <Navbar />
-      
-      <div style={{ 
-        display: 'flex', 
-        gap: '1rem', 
-        marginBottom: '2rem',
-        background: 'var(--glass-bg)',
-        padding: '0.5rem',
-        borderRadius: '12px',
-        border: '1px solid var(--glass-border)',
-        backdropFilter: 'blur(10px)'
-      }}>
-        <button 
-          className={`btn ${activeTab === 'dashboard' ? 'btn-primary' : ''}`}
-          onClick={() => setActiveTab('dashboard')}
-          style={{ margin: 0 }}
-        >
-          Dashboard
-        </button>
-        <button 
-          className={`btn ${activeTab === 'list' ? 'btn-primary' : ''}`}
-          onClick={() => setActiveTab('list')}
-          style={{ margin: 0 }}
-        >
-          Students
-        </button>
-      </div>
-
-      <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-start', gap: '1rem', marginBottom: '2rem', flexDirection: 'column' }}>
-        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <button 
-            className="btn btn-success"
-            onClick={() => {
-              setShowForm(!showForm)
-              setActiveTab('list')
-            }}
-          >
-            {showForm ? 'Hide Form' : '➕ Add Student'}
-          </button>
+    <div className="app-container">
+      <Sidebar activePage={activePage} onPageChange={setActivePage} />
+      <main className="main-content">
+        <Navbar />
+        <div className="page-content">
+          {renderPage()}
         </div>
-        {showForm && (
-          <StudentForm 
-            editingStudent={editingStudent} 
-            onCancel={handleCancelEdit}
-            onSuccess={() => {
-              setEditingStudent(null)
-              setShowForm(false)
-            }}
-          />
-        )}
-      </div>
-
-      {activeTab === 'dashboard' && <Dashboard />}
-      {activeTab === 'list' && <StudentList onEdit={handleEdit} />}
+      </main>
     </div>
   )
 }
 
 export default App
+

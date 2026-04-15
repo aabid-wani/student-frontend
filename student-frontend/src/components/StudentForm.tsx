@@ -8,6 +8,12 @@ interface Props {
   onSuccess: () => void
 }
 
+interface FormErrors {
+  name?: string
+  email?: string
+  grade?: string
+}
+
 const StudentForm = ({ editingStudent, onCancel, onSuccess }: Props) => {
   const [formData, setFormData] = useState({
     name: '',
@@ -15,7 +21,7 @@ const StudentForm = ({ editingStudent, onCancel, onSuccess }: Props) => {
     grade: '',
     age: 18
   })
-  const [errors, setErrors] = useState({})
+  const [errors, setErrors] = useState<FormErrors>({})
 
   useEffect(() => {
     if (editingStudent) {
@@ -25,13 +31,15 @@ const StudentForm = ({ editingStudent, onCancel, onSuccess }: Props) => {
         grade: editingStudent.grade,
         age: editingStudent.age
       })
+      setErrors({})
     } else {
       setFormData({ name: '', email: '', grade: '', age: 18 })
+      setErrors({})
     }
   }, [editingStudent])
 
-  const validateForm = () => {
-    const newErrors = {}
+  const validateForm = (): boolean => {
+    const newErrors: FormErrors = {}
     if (!formData.name.trim()) newErrors.name = 'Name is required'
     if (!formData.email.trim()) newErrors.email = 'Email is required'
     else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = 'Email is invalid'
@@ -52,7 +60,7 @@ const StudentForm = ({ editingStudent, onCancel, onSuccess }: Props) => {
     }
   }
 
-  const getGradeColor = (grade: string) => {
+  const getGradeColor = (grade: string): string => {
     const colors = { A: '#10b981', B: '#3b82f6', C: '#f59e0b', D: '#ef4444', F: '#6b7280' }
     return colors[grade as keyof typeof colors] || '#6b7280'
   }

@@ -30,46 +30,48 @@ const Dashboard = () => {
 
   return (
     <div>
-      <h1 style={{ fontSize: '2.5rem', fontWeight: '700', marginBottom: '2rem' }}>📊 Dashboard</h1>
+      <h1 className="dashboard-title">📊 Dashboard</h1>
       
       <div className="dashboard-stats">
         <div className="stat-card">
+          <div className="stat-icon">👥</div>
           <div className="stat-number">{stats.total}</div>
           <h3>Total Students</h3>
         </div>
         <div className="stat-card">
+          <div className="stat-icon">🎂</div>
           <div className="stat-number">{stats.avgAge} yrs</div>
           <h3>Avg Age</h3>
         </div>
         <div className="stat-card">
+          <div className="stat-icon">🥇</div>
           <div className="stat-number">{stats.topGrade}</div>
           <h3>Top Grade</h3>
         </div>
         <div className="stat-card">
+          <div className="stat-icon">✨</div>
           <div className="stat-number">{students.length}</div>
           <h3>Active Today</h3>
         </div>
       </div>
 
-      <div className="glass-card" style={{ 
-        background: 'var(--glass-bg)', 
-        backdropFilter: 'blur(20px)', 
-        border: '1px solid var(--glass-border)', 
-        borderRadius: '20px', 
-        padding: '2rem',
-        marginTop: '2rem'
-      }}>
+      <div className="recent-activity">
         <h2>Recent Activity</h2>
         {students.length > 0 ? (
-          <div>
+          <div className="activity-list">
             {students.slice(-3).map(student => (
-              <div key={student.id} style={{ padding: '1rem 0', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                <strong>{student.name}</strong> - {student.grade} grade
+              <div key={student.id} className="activity-item">
+                <span className="activity-icon">👤</span>
+                <div className="activity-content">
+                  <strong>{student.name}</strong> - {student.grade} grade
+                </div>
               </div>
             ))}
           </div>
         ) : (
-          <p>No recent activity</p>
+          <div className="empty-activity">
+            <p>No recent activity</p>
+          </div>
         )}
       </div>
     </div>
