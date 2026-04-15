@@ -8,10 +8,10 @@ interface Props {
   onEdit: (fee: Fee) => void
 }
 
-const statusColor = {
-  paid: '#10b981',
-  pending: '#f59e0b',
-  overdue: '#ef4444'
+const statusConfig = {
+  paid: { color: '#10b981', bg: 'rgba(16, 185, 129, 0.2)' },
+  pending: { color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.2)' },
+  overdue: { color: '#ef4444', bg: 'rgba(239, 68, 68, 0.2)' }
 }
 
 const FeeList = ({ onEdit }: Props) => {
@@ -76,7 +76,7 @@ const FeeList = ({ onEdit }: Props) => {
                 <td>{new Date(fee.date).toLocaleDateString()}</td>
                 <td>{fee.description}</td>
                 <td>
-                  <span className={`status-badge status-${fee.status}`}>
+                  <span className="status-badge" style={{ backgroundColor: statusConfig[fee.status]?.bg, color: statusConfig[fee.status]?.color }}>
                     {fee.status.toUpperCase()}
                   </span>
                 </td>

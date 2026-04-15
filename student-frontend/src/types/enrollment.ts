@@ -7,8 +7,16 @@ export interface Enrollment {
   status: 'active' | 'completed' | 'dropped'
 }
 
-export interface StudentEnrollment {
+export interface Enrollment {
   id: string
+  studentId: string
+  courseId: string
+  enrollmentDate: string
+  grade: string | null
+  status: 'active' | 'completed' | 'dropped'
+}
+
+export interface StudentEnrollment extends Enrollment {
   student: {
     name: string
     email: string
@@ -17,8 +25,5 @@ export interface StudentEnrollment {
     name: string
     code: string
   }
-  enrollmentDate: string
-  grade: string | null
-  status: 'active' | 'completed' | 'dropped'
 }
 

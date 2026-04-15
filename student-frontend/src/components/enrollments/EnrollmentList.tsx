@@ -72,7 +72,7 @@ const EnrollmentList = ({ onEdit }: Props) => {
                 <td>{new Date(enrollment.enrollmentDate).toLocaleDateString()}</td>
                 <td>{enrollment.grade || 'N/A'}</td>
                 <td>
-                  <span className={`status-badge status-${enrollment.status}`}>
+                  <span className="status-badge" style={{ backgroundColor: statusConfig[enrollment.status]?.bg, color: statusConfig[enrollment.status]?.color }}>
                     {enrollment.status.toUpperCase()}
                   </span>
                 </td>

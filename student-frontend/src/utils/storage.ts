@@ -138,7 +138,7 @@ export const saveEnrollments = (enrollments: Enrollment[]): void => {
   localStorage.setItem(ENROLLMENT_STORAGE_KEY, JSON.stringify(enrollments));
 };
 
-export const getEnrollments = (): StudentEnrollment[] => {
+export const getEnrollments = (): any[] => {
   const enrollments: Enrollment[] = getRawEnrollments();
   const students = getStudents();
   const courses = getCourses();
@@ -151,6 +151,7 @@ export const getEnrollments = (): StudentEnrollment[] => {
     status: enr.status
   })).filter(enr => enr.student.name !== 'Unknown' && enr.course.name !== 'Unknown');
 };
+
 
 export const addEnrollment = (enrollment: Omit<Enrollment, 'id'>): Enrollment => {
   const enrollments = getRawEnrollments();
